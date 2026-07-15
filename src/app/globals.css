@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  This project intentionally does NOT reuse the portfolio's
+  cream/sand/taupe/camel palette. The whole point of this piece
+  is a color/shape/type identity that evolves as you scroll, so
+  it gets its own token set. Treat the values below as a starting
+  point, not a final decision.
+*/
+@theme {
+  --color-void: #0a0a0c;
+  --color-fog: #e9e7e2;
+  --color-ash: #6b6a68;
+
+  /* Static theme tokens (layout chrome, non-animated UI) */
+  --color-background: var(--color-void);
+  --color-foreground: var(--color-fog);
+  --color-muted: var(--color-ash);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/*
+  Live, scroll-driven tokens. GSAP tweens these directly on :root
+  (see src/lib/gsap.ts + scene components), which is what makes the
+  "color/shape evolving" effect possible without re-rendering React
+  on every scroll tick. Keep any color/shape math reading FROM these,
+  never hardcode colors per-scene.
+*/
+:root {
+  --journey-hue: 260;
+  --journey-sat: 70%;
+  --journey-light: 55%;
+  --journey-accent: oklch(var(--journey-light) 0.2 var(--journey-hue));
+
+  --journey-shape-rotate: 0deg;
+  --journey-shape-scale: 1;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smoothing; let it own scroll behavior */
+  background: var(--color-void);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Prevent Lenis + native scroll from fighting on iOS Safari */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
