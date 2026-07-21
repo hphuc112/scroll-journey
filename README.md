@@ -27,37 +27,29 @@ Open http://localhost:3000.
 - `src/lib/gsap.ts` — registers GSAP plugins **once**. Always import
   `gsap`/`ScrollTrigger`/`SplitText` from here, not from `"gsap"` directly,
   or you risk double-registration.
+- `src/lib/journey-tokens.ts` — shared hue keyframes and pin durations so
+  acts hand off without visual jumps.
 - `src/components/providers/SmoothScroll.tsx` — creates the Lenis instance
   and drives it from GSAP's ticker (rather than Lenis's own rAF), so Lenis
   and ScrollTrigger always agree on scroll position on the same frame. Bails
   out entirely if the user has `prefers-reduced-motion` set.
 - `src/components/scenes/*` — one component per "act". Each act is a pinned
-  section with a `scrub`-linked GSAP timeline. `ActOne` shows tweening the
-  global `--journey-*` CSS custom properties (color) + a shape transform.
-  `ActTwo` shows a scrubbed `SplitText` reveal — the ScrollTrigger version
-  of the per-character stagger already used on the portfolio.
+  section with a `scrub`-linked GSAP timeline.
 
-## The storyboard (fill this in before building more acts)
+## The storyboard
 
-Don't start Act 3 until Act 1–2 feel right end-to-end (including on mobile).
-For each new act, write one line here first:
+Hue arc across the journey: **260 → 320 → 285 → 200 → 260**
 
-1. Act 1 — single point of light → expands into a color field.
-2. Act 2 — heading reveals, scrubbed character-by-character.
-3. Act 3 — _TBD_
-4. Act 4 — _TBD_
-5. Closing — dissolve → link back to portfolio.
+1. **Act 1 — Genesis:** A single point of light expands into a full-screen gradient field.
+2. **Act 2 — Fracture:** The gradient field cracks into geometric shapes that scatter.
+3. **Act 3 — Convergence:** Shapes assemble into the **Convergence** heading.
+4. **Act 4 — Dissolve:** The **Dissolve** heading breaks into particles; a CTA back to the portfolio reveals.
 
-## Still placeholder / not yet handled
+## Accessibility
 
-- [ ] Real visual design for Act 1/2 (currently a plain circle + heading)
-- [ ] Mobile behavior — scroll-scrubbing can feel worse on touch; consider
-      simpler discrete reveals on small viewports instead of forcing the
-      same scrub mechanism everywhere
-- [ ] `prefers-reduced-motion` fallback currently just **skips** animation
-      entirely (native scroll, static state) — decide if you want a lighter
-      animated fallback instead of nothing
-- [ ] OG image + `metadataBase` once the subdomain is live
-- [ ] Its own type/color identity — don't reuse the portfolio's
-      cream/sand/taupe/camel tokens; this project's palette is defined in
-      `src/app/globals.css` and is meant to be redesigned, not inherited
+- `prefers-reduced-motion`: animations are skipped; each act renders a static
+  final-state layout with all copy visible and the portfolio link available.
+
+## Deploy
+
+Preview at [journey.tranhoangphucttb.dev](https://journey.tranhoangphucttb.dev/) (in progress).
