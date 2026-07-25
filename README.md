@@ -52,4 +52,4 @@ Hue arc across the journey: **260 → 320 → 285 → 200 → 260**
 
 ## Deploy
 
-Preview at [journey.tranhoangphucttb.dev](https://journey.tranhoangphucttb.dev/) (in progress).
+In progress — no public demo yet. The portfolio links to the GitHub repo only.
